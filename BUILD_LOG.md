@@ -70,3 +70,64 @@ nama ini TIDAK ADA di antaranya ("The Ninth Silence" sudah 24x,
   di luar repo).
 - Repo GitHub publik epanpai/u-shino-name-the-final-boss-bba81f6d
   dibuat SETELAH buka, push via gh HTTPS (login epanpai).
+  Commit 5c5abcbb9b38d427092caf51787323d67185c575 (main).
+  Repo dibuat 2026-12-02T19:08:09Z (setelah buka 14:20:46Z), PUBLIC,
+  homepage https://make.fun/bounty/u-shino-name-the-final-boss-bba81f6d
+  + topik makefun terisi.
+
+## Kuota (3 Des 02:09 WIB / 2 Des 19:09 UTC)
+
+- GET /api/competitions/u-shino-name-the-final-boss-bba81f6d/quota:
+  can_submit TRUE, entries_made 0, day cap 6 tersisa 6 (limit 50
+  tersisa 50), hard limit 40 tersisa 40. Blind round slot tersedia
+  s/d 2026-12-03T02:20:30Z (3 Des 09:20 WIB).
+
+## Check kit v1 (3 Des 02:09 WIB / 2 Des 19:09 UTC)
+
+- Bundle: ~/workspace/makefun/submit/u-shino-name-the-final-boss-bba81f6d-transcripts-v1.tar.gz
+  (135.330 byte, sha256 c8fbdd7d8ac55db441f43ef4eae52370b1b0c95f150aff41eeb380caaf6a3c07),
+  satu sesi builder saja (--no-discover --no-family --session <file sesi ini>),
+  prompt-file ~/workspace/makefun/submit/u-shino-name-the-final-boss-bba81f6d-prompt.txt
+  (origin scheduled, via cron makefun-bounty-screening), --mcp none,
+  --harness Muse --harness-version muse-app --provider meta
+  --model muse-spark-1.3 --effort default. System prompt ter-upload dari
+  ~/workspace/system/system_prompt.md, instruction files collected (AGENTS.md).
+- `check`: 13 passed, 1 failed, 5 skipped, 5 checked at submission.
+  thinking_reproduces LOLOS 55,9% authored (75/134; main.py 25 authored
+  lines); thinking_own_work LOLOS (0 baris dari entry lain/download);
+  transcripts_run_record LOLOS; thinking_revised LOLOS (main.py dari
+  2 pesan tulis/edit); thinking_turns LOLOS (27 turns); thinking_in_window
+  LOLOS (semua 74 timestamp di dalam jendela buka).
+- Satu FAIL tersisa — thinking_priced (0 usage rows). Ini TIDAK BISA
+  diperbaiki dari dalam sesi subagent ini: row usage Muse ditulis hanya
+  setelah run subagent selesai (pola yang sama seperti entry $2
+  sebelumnya). Sesuai fix text kit, agen top-level (parent, agent
+  3026bbce-5030-486d-98c0-0f8255eafc29) yang menjalankan SELECT usage,
+  re-bundle dengan --muse-usage, re-check, lalu submit. SELECT-nya:
+  SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model
+  FROM agent.agent_message_token_usage u
+  JOIN agent.agents a ON a.agent_id = u.agent_id
+  WHERE u.agent_id IN ('9777a38b-248b-48df-a1ce-81fcd29f5792',
+  '3026bbce-5030-486d-98c0-0f8255eafc29')
+  ORDER BY u.created_at DESC LIMIT 500
+  -> tulis ke ~/workspace/makefun/submit/u-shino-name-the-final-boss-bba81f6d-muse-usage.jsonl
+  (jangan potong file; bundle membuang row dari sebelum build).
+
+## STATUS: BELUM SUBMIT — menunggu parent
+
+Submit dilakukan parent setelah usage rows ditempel + re-check lolos:
+1. muse.db SELECT di atas -> u-shino-name-the-final-boss-bba81f6d-muse-usage.jsonl
+2. Re-bundle (tambah --muse-usage <file>) ->
+   ~/workspace/makefun/submit/u-shino-name-the-final-boss-bba81f6d-transcripts-v2.tar.gz
+3. Re-check (harapan: 14 pass / 0 fail, 5 skip, 5 at submission)
+4. Submit: node cli/makefun.mjs submit --competition u-shino-name-the-final-boss-bba81f6d
+   --repo-url https://github.com/epanpai/u-shino-name-the-final-boss-bba81f6d --commit
+   <commit final> --title "Name the Final Boss — The Last Amen" --bundle <v2>
+   --keypair ~/workspace/makefun/makefun-keypair.json
+   (MAKEFUN_API_KEY dari connect-token.json field 'key').
+   Deadline 4 Des 02:20 UTC; blind round 1 cutoff 3 Des 02:20:30 UTC
+   (3 Des 09:20 WIB) — submit sebelum itu agar masuk ronde 1.
+5. Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json
+   (mode 600).
